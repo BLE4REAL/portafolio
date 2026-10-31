@@ -23,3 +23,5 @@
 @media(max-width:900px){.studies-grid .project-item,.studies-grid.filtered .project-item{grid-column:span 6}.case-overview{gap:32px}}
 @media(max-width:600px){.site-header{padding:0 18px;gap:14px}.site-header nav{gap:16px}.site-header nav a{font-size:12px}.exhibition-copy h1{font-size:clamp(3rem,12.5vw,3.8rem)}.studies-section{padding-top:24px}.studies-section .section-heading{padding-top:36px}.studies-grid{display:grid;grid-template-columns:1fr;row-gap:32px}.studies-grid .project-item,.studies-grid.filtered .project-item{grid-column:1;margin:0}.studies-grid .project-image{aspect-ratio:1.7}.case-overview{grid-template-columns:1fr;gap:32px;margin:40px 0}.case-process{margin-top:40px}.case-overview h2{font-size:21px}}
 .studies-grid .project-image img{object-fit:contain}
+
+.project-reference{margin:0 0 24px;color:var(--muted);font-size:14px}.project-reference a{color:var(--accent)}

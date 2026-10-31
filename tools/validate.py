@@ -1,5 +1,6 @@
 """Check local routes, anchors and preservation of the supplied media."""
 from pathlib import Path
+import json
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 root=Path(__file__).resolve().parents[1]/'docs'
@@ -24,8 +25,11 @@ for path,page in pages.items():
         if not target.exists():errors.append(f'{path.name}: missing {ref}')
         if u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:errors.append(f'{path.name}: missing anchor {ref}')
         media.add(target.name)
-expected={*(f'image{i}.webp' for i in range(1,40)),*(f'media{i}.mp4' for i in range(1,7)),*(f'model3d{i}.glb' for i in range(1,4))}
-if expected-media:errors.append(f'Missing source media: {expected-media}')
-if len(pages)!=13:errors.append('Expected homepage and 12 preserved case-study routes')
+expected={*(f'image{i}.webp' for i in range(1,40)),*(f'media{i}.mp4' for i in range(1,7)),*(f'model3d{i}.glb' for i in range(1,4)),'aizawa-hero.png','aizawa-detail.png','aizawa-equations.svg','aizawa-turntable.mp4','aizawa-attractor.glb'}
+missing={name for name in expected if not (root/'assets'/name).is_file()}
+if missing:errors.append(f'Missing preserved source media: {missing}')
+projects=json.loads((root.parent/'content/projects.json').read_text(encoding='utf-8'))
+expected_routes={root.resolve()/'index.html'} | {(root/'projects'/f"{p['slug']}.html").resolve() for p in projects if p.get('published',True)}
+if set(pages)!=expected_routes:errors.append('Generated routes differ from published project selection')
 assert not errors,'\n'.join(errors)
-print('PASS: 13 routes, local links and anchors; all 39 images, 6 videos and 3 GLBs referenced.')
+print(f'PASS: {len(pages)} selected routes, local links and anchors; original media and Aizawa assets preserved.')

@@ -1,6 +1,6 @@
 # BLE Portfolio
 
-Portfolio of Juan Esteban Araujo Ortiz (BLE), built from the supplied 21-slide presentation. English content, 12 project pages, 39 optimized images, six videos and three interactive GLB models.
+Portfolio of Juan Esteban Araujo Ortiz (BLE), built from the supplied 21-slide presentation. English content with seven selected project pages and a personal About me section covering 3D art, UX/UI, visual design and creative coding. Original presentation media and the Aizawa study assets are preserved.
 
 ## Run locally
 
@@ -12,17 +12,19 @@ GitHub Pages: repository Settings → Pages → Deploy from a branch → main �
 
 ## Content
 
-All portfolio assets originate in BLE_Portfolio_Interactive_Final_v2.pptx. Credits are retained on each project page. Vapo's supplied model has no textures. Acting-scene assets and Mixamo base models are attributed as provided. Do not infer a license granting reuse of portfolio artwork.
+The original portfolio assets originate in BLE_Portfolio_Interactive_Final_v2.pptx. The Aizawa study is a new artist-created addition. Credits are retained on each project page. Vapo's supplied model has no textures. Acting-scene assets and Mixamo base models are attributed as provided. Do not infer a license granting reuse of portfolio artwork.
 
 ## Dependencies
 
 The local model-viewer 4.3.1 bundle is from @google/model-viewer (Apache-2.0). Fonts: Barlow Condensed and Manrope, from Google Fonts, redistributed under their original Open Font License. Fonts and scripts are hosted locally; no analytics, tracking or external font requests.
 
 
-## Current local review
+## Current portfolio
 
-Character-focused revision on `review/character-focus`. This revision has not been published.
+Selected work: VERT, Cheni, Weathered Treasure Chest and Corner Café. Studies & exploration: BL3, Papa + Mama and Aizawa Attractor. About me introduces Juan’s UPB background, 3D focus and complementary UX/UI, visual design and creative coding work.
 
-Edit project content in `content/projects.json`, then run `python tools/build.py`. The generator rebuilds the homepage and 12 project pages in `docs/`; CSS and interaction code remain in `docs/styles.css` and `docs/app.js`. Run `python tools/validate.py` to check routes, anchors and media preservation. Serve `docs/` for browser review. Do not run the older generator outside this repository.
+Edit `content/projects.json`, then run `python tools/build.py`. Set `published: false` to remove a project from the generated website while preserving its source data and media. The generator updates project navigation and category filters to match the visible selection. Run `python tools/validate.py` before publishing.
 
-Selected work: VERT, Cheni, Weathered Treasure Chest and Corner Café. Eight further projects remain accessible under Studies & exploration. Cheni distinguishes the original concept from the current 3D version; new-version imagery must only be added when supplied.
+GitHub Pages serves `main/docs`. Updates pushed to `main` trigger publication; the public website follows once GitHub Pages finishes deploying. Check the deployment before treating an update as public.
+
+Cheni distinguishes the original concept from the current 3D version; new-version imagery must only be added when supplied. Do not run the older generator outside this repository.

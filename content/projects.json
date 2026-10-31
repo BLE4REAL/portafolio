@@ -204,7 +204,8 @@
     "objective": "Model a character with a backpack and a set of cylindrical accessories.",
     "contribution": "Modeling, UVs, texturing and presentation by BLE in Blender.",
     "status": "Character and accessory study. The supplied interactive character model has no textures.",
-    "featured": false
+    "featured": false,
+    "published": false
   },
   {
     "slug": "honguito",
@@ -249,7 +250,8 @@
     "objective": "Explore a mushroom character through 3D modeling and animation.",
     "contribution": "3D work and animation by BLE in Blender.",
     "status": "Model and motion study, with the supplied animation and interactive model.",
-    "featured": false
+    "featured": false,
+    "published": false
   },
   {
     "slug": "bl3",
@@ -323,7 +325,8 @@
     "objective": "Explore form and volume, surface and light, and creature modeling across three Blender projects.",
     "contribution": "Gordo Final, Untitled and Wolv were created by BLE in Blender.",
     "status": "A selection of modeling and rendering studies.",
-    "featured": false
+    "featured": false,
+    "published": false
   },
   {
     "slug": "character-studies",
@@ -394,7 +397,8 @@
     "objective": "Practice character rigging in Maya using existing base models.",
     "contribution": "Rigging by BLE in Maya. Base models from Mixamo.",
     "status": "Rigging exercise. Screenshots and video document the work on the supplied base models.",
-    "featured": false
+    "featured": false,
+    "published": false
   },
   {
     "slug": "animation-studies",
@@ -450,7 +454,8 @@
     "objective": "Practice character acting from two camera angles and explore secondary motion.",
     "contribution": "Acting animation by BLE. Additional studies include Blender animation and Maya animation and texturing.",
     "status": "Animation exercises. The acting character and scene assets are by other artists.",
-    "featured": false
+    "featured": false,
+    "published": false
   },
   {
     "slug": "slash-vfx",
@@ -487,6 +492,66 @@
     "objective": "Explore a node-based real-time slash effect in Unity.",
     "contribution": "VFX design and implementation by BLE in Unity.",
     "status": "Real-time VFX exercise, shown in an editor capture and video.",
-    "featured": false
+    "featured": false,
+    "published": false
+  },
+  {
+    "slug": "aizawa-attractor",
+    "title": "Aizawa Attractor",
+    "kind": "Generative art · Mathematical modeling",
+    "group": "Studies",
+    "cover": "aizawa-hero.png",
+    "slides": [],
+    "intro": "A procedural study of the Aizawa attractor, where a differential system resolves into a looping 3D form.",
+    "tools": [
+      "Blender 3.6",
+      "Geometry Nodes"
+    ],
+    "credits": "Mathematical system: Aizawa attractor. Geometry Nodes scene, materials, lighting and presentation by BLE. The tutorial reference is linked below.",
+    "images": [
+      [
+        "aizawa-hero.png",
+        "Aizawa attractor — rounded hero view",
+        1920,
+        1440
+      ],
+      [
+        "aizawa-detail.png",
+        "Aizawa attractor — alternate angle",
+        1920,
+        1440
+      ],
+      [
+        "aizawa-equations.svg",
+        "Aizawa differential equations and parameters",
+        1600,
+        1000
+      ]
+    ],
+    "videos": [
+      [
+        "aizawa-turntable.mp4",
+        "aizawa-hero.png",
+        "Orbit around the attractor",
+        "A six-second camera orbit around the completed trajectory, rendered at 24 fps."
+      ]
+    ],
+    "models": [
+      [
+        "aizawa-attractor.glb",
+        "aizawa-hero.png",
+        "Aizawa attractor",
+        "Interactive 3D path exported from the completed simulation at frame 5000."
+      ]
+    ],
+    "objective": "Translate the Aizawa differential equations into a legible 3D trajectory, preserving its rounded form and repeated central crossings.",
+    "contribution": "Geometry Nodes simulation, parameter setup, tube profile, material, lighting, camera and portfolio renders in Blender 3.6.",
+    "status": "The interactive 3D model, equation sheet and orbit video are included in this study page.",
+    "featured": false,
+    "model_orbit": "35deg 48deg auto",
+    "reference": {
+      "label": "Geometry Nodes tutorial shared by the artist",
+      "url": "https://www.youtube.com/watch?v=vTJWByS3Pi4&t=979s"
+    }
   }
 ]
