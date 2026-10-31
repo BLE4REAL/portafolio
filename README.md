@@ -1,6 +1,6 @@
 # BLE Portfolio
 
-Portfolio of Juan Esteban Araujo Ortiz (BLE), built from the supplied 21-slide presentation. English content with seven selected project pages and a personal About me section covering 3D art, UX/UI, visual design and creative coding. Original presentation media and the Aizawa study assets are preserved.
+Portfolio of Juan Esteban Araujo Ortiz (BLE), built from the supplied 21-slide presentation. English content with five selected project pages and a personal About me section covering 3D art, UX/UI, visual design and creative coding. Original presentation media and the Aizawa study assets are preserved.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ The local model-viewer 4.3.1 bundle is from @google/model-viewer (Apache-2.0). F
 
 ## Current portfolio
 
-Selected work: VERT, Cheni, Weathered Treasure Chest and Corner Café. Studies & exploration: BL3, Papa + Mama and Aizawa Attractor. About me introduces Juan’s UPB background, 3D focus and complementary UX/UI, visual design and creative coding work.
+Selected work: VERT, Weathered Treasure Chest and Corner Café. Studies & exploration: BL3 and Aizawa Attractor. Cheni and Papa + Mama are hidden; their source data and assets remain available for future revisions. About me introduces Juan’s UPB background, 3D focus and complementary UX/UI, visual design and creative coding work.
 
 Edit `content/projects.json`, then run `python tools/build.py`. Set `published: false` to remove a project from the generated website while preserving its source data and media. The generator updates project navigation and category filters to match the visible selection. Run `python tools/validate.py` before publishing.
 

@@ -82,7 +82,8 @@
     "objective": "Develop an original character from front and back concept drawings into a 3D model.",
     "contribution": "Original design, modeling, UVs, texturing and presentation by BLE. Rigging assisted by an autorigging tool.",
     "status": "In development. The original concept and current 3D version are presented here.",
-    "featured": true
+    "featured": true,
+    "published": false
   },
   {
     "slug": "treasure-chest",
@@ -351,7 +352,8 @@
     "objective": "Explore character modeling through three model variations.",
     "contribution": "Character modeling by BLE in Blender.",
     "status": "Modeling exercise. Rigs are not part of the showcased work.",
-    "featured": false
+    "featured": false,
+    "published": false
   },
   {
     "slug": "maya-rigging",
