@@ -8,7 +8,6 @@
     const stage = reel.querySelector('.stage');
     const track = reel.querySelector('.frames');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const number = n => String(n).padStart(2, '0');
     let current = 0;
     // With two projects, the previous and next previews share one cover.
     const preview = frames.length === 2 ? document.createElement('div') : null;
@@ -35,7 +34,6 @@
       const image = frames[current].querySelector('img');
       image.src = thumbs[view].querySelector('img').src;
       image.alt = thumbs[view].getAttribute('aria-label').slice(5);
-      reel.querySelector('.counter').innerHTML = '<b>' + number(view + 1) + '</b> / ' + number(thumbs.length);
       reel.querySelector('#current-frame').textContent = frames[current].querySelector('h2').textContent + ', ' + image.alt + ', ' + (view + 1) + ' of ' + thumbs.length;
       alignStrip(smooth);
     }
@@ -46,7 +44,7 @@
       const outgoing = frames[current].querySelector('img');
       outgoing.src = cover.querySelector('img').src;
       outgoing.alt = cover.getAttribute('aria-label').slice(5);
-      thumbs.forEach(button => button.hidden = true);
+
       current = (index + total) % total;
       const moveFocus = frames.includes(document.activeElement);
       reel.classList.toggle('instant', !smooth);
@@ -63,7 +61,11 @@
       if (moveFocus) frames[current].focus({preventScroll:true});
       frames.forEach((frame,i) => { if (i !== current) frame.setAttribute('aria-hidden','true'); });
       thumbs = galleries[current];
+      strip.replaceChildren(...thumbs);
       thumbs.forEach(button => button.hidden = false);
+      const progress = reel.querySelector('.reel-bar');
+      progress.setAttribute('aria-valuenow', current + 1);
+      progress.style.setProperty('--progress', (current + 1) / total);
       selectView(0, false);
     }
 

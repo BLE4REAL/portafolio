@@ -21,7 +21,7 @@ The local model-viewer 4.3.1 bundle is from @google/model-viewer (Apache-2.0). F
 
 ## Project reel
 
-The home page projects the published selection into a carousel and a numbered filmstrip. Drag the large frame to switch projects. The filmstrip shows the active project’s images. Tap or swipe the strip to change views. Arrow keys follow focus. Open the central frame to visit the project. The profile and contact email follow the reel. The reel respects reduced motion and uses original cover assets. Its templates live in `tools/build.py`, interactions in `docs/app.js` and styles in `docs/styles.css`.
+The home page projects the published selection into a carousel and a filmstrip with an animated project progress bar. Drag the large frame to switch projects. The filmstrip shows the active project’s images. Tap or swipe the strip to change views. Arrow keys follow focus. Open the central frame to visit the project. The profile and contact email follow the reel. The reel respects reduced motion and uses original cover assets. Its templates live in `tools/build.py`, interactions in `docs/app.js` and styles in `docs/styles.css`.
 
 ## Current portfolio
 

@@ -1,10 +1,12 @@
 """Rebuild the existing static portfolio. Run from any directory; no dependencies."""
 from pathlib import Path
 import json
+from hashlib import sha256
 from html import escape as esc
 
 repo=Path(__file__).resolve().parents[1]
 root=repo/'docs'
+versions={name:sha256((root/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()[:12] for name in ('styles.css','app.js')}
 all_projects=json.loads((repo/'content/projects.json').read_text(encoding='utf-8'))
 projects=[p for p in all_projects if p.get('published', True)]
 for p in all_projects:
@@ -19,14 +21,13 @@ def head(title,description,prefix='',cover=5):
     cover_url=image(cover)
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10090b">
-<title>{esc(title)} · BLE</title><meta name="description" content="{esc(description)}"><meta property="og:title" content="{esc(title)} · BLE"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:image" content="https://ble4real.github.io/portafolio/{cover_url}"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/fonts/fonts.css"><link rel="stylesheet" href="{prefix}styles.css"><script defer src="{prefix}app.js"></script></head>
+<title>{esc(title)} · BLE</title><meta name="description" content="{esc(description)}"><meta property="og:title" content="{esc(title)} · BLE"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:image" content="https://ble4real.github.io/portafolio/{cover_url}"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/fonts/fonts.css"><link rel="stylesheet" href="{prefix}styles.css?v={versions['styles.css']}"><script defer src="{prefix}app.js?v={versions['app.js']}"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>'''
 def header(prefix=''):
     return f'''<header class="site-header"><a class="brand" href="{prefix}index.html" aria-label="BLE home">BLE<i aria-hidden="true"></i><span>3D Artist &amp; Modeler</span></a></header>'''
 def footer(prefix=''):
     return f'''<footer><a class="brand" href="{prefix}index.html">BLE</a><p>Juan Esteban Araujo Ortiz<br>Medellín, Colombia</p><a href="mailto:arajuanes405@gmail.com">Email BLE</a></footer>
 <dialog class="lightbox" aria-label="Enlarged artwork"><button type="button" class="close-lightbox">Close image</button><img  alt=""><p></p></dialog></body></html>'''
-spark='<svg aria-hidden="true" viewBox="0 0 80 80" fill="currentColor"><path d="M38 0h5l3 26 22-17 4 5-17 21 25 2v6l-25 3 17 20-5 5-21-16-3 25h-6l-3-25L13 72l-5-5 17-21-25-3v-6l25-3L9 13l4-5 21 18Z"/></svg>'
 chevron='<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M3 16h25M17 5l11 11-11 11"/></svg>'
 
 def frame(i,p):
@@ -39,7 +40,7 @@ def frame(i,p):
 
 def thumb(i,im,project):
     return f'''<button type="button" class="thumb" data-project="{project}" {'hidden' if project else ''} aria-label="Show {esc(im[1])}" aria-pressed="{str(i==0).lower()}">
-    <img draggable="false" alt="" src="{image(im[0])}"><span>{i+1:02}</span></button>'''
+    <img draggable="false" alt="" src="{image(im[0])}"></button>'''
 
 index=head('3D modeling','Juan Esteban Araujo Ortiz (BLE). 3D art, stylized characters, UX/UI and interactive design. Based in Medellín, Colombia.')+header()+f'''
 <main id="main"><section class="reel" aria-label="Project reel" aria-roledescription="carousel">
@@ -54,9 +55,8 @@ index=head('3D modeling','Juan Esteban Araujo Ortiz (BLE). 3D art, stylized char
     <button type="button" class="step previous" aria-label="Previous project">{chevron}</button>
     <button type="button" class="step next" aria-label="Next project">{chevron}</button>
 </div>
-<div class="reel-bar"><h2>{spark}Project views</h2><div class="rule"></div>
-    <div class="counter" aria-hidden="true"><b>01</b> / {len(projects[0]['images']):02}</div>
-    <p class="sr-only" aria-live="polite" aria-atomic="true" id="current-frame"></p></div>
+<div class="reel-bar" role="progressbar" aria-label="Project position" aria-valuemin="0" aria-valuemax="{len(projects)}" aria-valuenow="1"></div>
+<p class="sr-only" aria-live="polite" aria-atomic="true" id="current-frame"></p>
 <div class="stock"><div class="strip" role="group" aria-label="Choose a view">{''.join(thumb(i,im,j) for j,p in enumerate(projects) for i,im in enumerate(p['images']))}</div></div>
 </section>
 <section id="about" class="profile" aria-labelledby="about-title"><div class="profile-title"><h2 id="about-title">Hi, I’m Juan.<br><span>Meet the person<br>behind the work.</span></h2></div><div class="profile-body"><p class="intro">I’m Juan Esteban Araujo Ortiz, also known as BLE, from Medellín, Colombia. I’m studying Ingeniería en Diseño de Entretenimiento Digital at Universidad Pontificia Bolivariana. My work brings together 3D art, UX/UI and interactive design.</p><p class="intro">I’m especially drawn to stylized characters: taking an idea from a sketch to a model, then giving it texture and form. I also explore how people interact with digital experiences, through interface design and creative coding.</p><h3>3D art &amp; animation</h3><p class="tools">Character design, modeling, UVs and texturing are my main focus, alongside props and environments. I also work with rigging, animation and real-time effects. Each project identifies any autorig assistance and assets made by others.</p><h3>UX/UI &amp; interactive design</h3><p class="tools">I design interfaces and prototypes in Figma, working with color, typography and the way people move through a screen. In a collaborative university project, I worked on interfaces for writing and browsing reviews.</p><a class="subtle-link" href="https://www.figma.com/design/lFUqKUUhGNSNw4LWYO39KG/Untitled?node-id=0-1&amp;p=f" target="_blank" rel="noopener noreferrer">Explore the UX/UI project in Figma</a><h3>Visual design &amp; creative coding</h3><p class="tools">My work also includes logo design in Illustrator and generative art with JavaScript and p5.js, exploring image, movement and interaction.</p><h3>Tools I work with</h3><p class="tools">Blender · Maya · Substance 3D Painter · Procreate · Unity · Figma · Illustrator · JavaScript / p5.js</p><p class="profile-name">Juan Esteban Araujo Ortiz · BLE<br>3D Art · UX/UI · Interactive Design<br>Medellín, Colombia</p></div></section>
