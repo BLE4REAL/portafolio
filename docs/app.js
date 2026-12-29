@@ -1,20 +1,4 @@
 (() => {
-  const filters = document.querySelectorAll('[data-filter]');
-  const projects = document.querySelectorAll('[data-category]');
-  filters.forEach(button => button.addEventListener('click', () => {
-    const category = button.dataset.filter;
-    filters.forEach(item => { const active = item === button; item.classList.toggle('active', active); item.setAttribute('aria-pressed', String(active)); });
-    let visible = 0;
-    projects.forEach(project => {
-      const match = category === 'All' || (category === 'Studies' ? project.closest('.studies-grid') : project.dataset.category === category);
-      project.hidden = !match;
-      if (!project.hidden) visible++;
-    });
-    document.querySelectorAll('.project-grid').forEach(grid => grid.classList.toggle('filtered', category !== 'All'));
-    document.querySelector('#filter-status').textContent = `${visible} ${visible === 1 ? 'project' : 'projects'} shown`;
-    document.querySelector('.selected-empty').hidden = !!document.querySelector('.selected-grid .project-item:not([hidden])');
-    document.querySelector('.studies-empty').hidden = !!document.querySelector('.studies-grid .project-item:not([hidden])');
-  }));
   const reel = document.querySelector('.reel');
   if (reel) {
     const frames = [...reel.querySelectorAll('.frame')];
@@ -25,6 +9,15 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const number = n => String(n).padStart(2, '0');
     let current = 0;
+    // With two projects, the previous and next previews share one cover.
+    const preview = frames.length === 2 ? document.createElement('div') : null;
+    if (preview) {
+      preview.className = 'frame';
+      preview.dataset.position = 'prev';
+      preview.setAttribute('aria-hidden', 'true');
+      preview.onclick = () => show(1 - current);
+      track.append(preview);
+    }
 
     // Only move the strip, never the page, when changing frames.
     function alignStrip(smooth) {
@@ -49,6 +42,7 @@
         frame.tabIndex = active ? 0 : -1;
         thumbs[i].setAttribute('aria-pressed', String(active));
       });
+      if (preview) preview.replaceChildren(frames[1 - current].querySelector('img').cloneNode());
       if (moveFocus) frames[current].focus({preventScroll:true});
       frames.forEach((frame,i) => { if (i !== current) frame.setAttribute('aria-hidden','true'); });
       const title = frames[current].querySelector('h2').textContent;

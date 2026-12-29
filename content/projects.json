@@ -1,6 +1,7 @@
 [
   {
     "slug": "vert",
+    "published": false,
     "title": "VERT",
     "kind": "Stylized character",
     "group": "Characters",
@@ -256,6 +257,7 @@
   },
   {
     "slug": "bl3",
+    "published": false,
     "title": "BL3",
     "kind": "Robot exploration",
     "group": "Characters",
@@ -499,6 +501,7 @@
   },
   {
     "slug": "aizawa-attractor",
+    "published": false,
     "title": "Aizawa Attractor",
     "kind": "Generative art · Mathematical modeling",
     "group": "Studies",

@@ -1,6 +1,6 @@
 # BLE Portfolio
 
-Portfolio of Juan Esteban Araujo Ortiz (BLE), built from the supplied 21-slide presentation. English content with five selected project pages and a personal About me section covering 3D art, UX/UI, visual design and creative coding. Original presentation media and the Aizawa study assets are preserved.
+Portfolio of Juan Esteban Araujo Ortiz (BLE), built from the supplied 21-slide presentation. English content with two selected project pages and a personal About me section covering 3D art, UX/UI, visual design and creative coding. Original presentation media and the Aizawa study assets are preserved.
 
 ## Run locally
 
@@ -21,13 +21,13 @@ The local model-viewer 4.3.1 bundle is from @google/model-viewer (Apache-2.0). F
 
 ## Project reel
 
-The home page projects the published selection into a carousel and a numbered filmstrip. Drag either surface, use the arrow keys or choose a thumbnail. Open the central frame to visit the project. The filterable catalog remains available below the reel. The reel respects reduced motion and uses original cover assets. Its templates live in `tools/build.py`, interactions in `docs/app.js` and styles in `docs/styles.css`.
+The home page projects the published selection into a carousel and a numbered filmstrip. Drag either surface, use the arrow keys or choose a thumbnail. Open the central frame to visit the project. The profile and contact email follow the reel. The reel respects reduced motion and uses original cover assets. Its templates live in `tools/build.py`, interactions in `docs/app.js` and styles in `docs/styles.css`.
 
 ## Current portfolio
 
-Selected work: VERT, Weathered Treasure Chest and Corner Café. Studies & exploration: BL3 and Aizawa Attractor. Cheni and Papa + Mama are hidden; their source data and assets remain available for future revisions. About me introduces Juan’s UPB background, 3D focus and complementary UX/UI, visual design and creative coding work.
+The reel features Weathered Treasure Chest and Corner Café. About me introduces Juan’s UPB background, 3D focus and complementary UX/UI, visual design and creative coding work.
 
-Edit `content/projects.json`, then run `python tools/build.py`. Set `published: false` to remove a project from the generated website while preserving its source data and media. The generator updates project navigation and category filters to match the visible selection. Run `python tools/validate.py` before publishing.
+Edit `content/projects.json`, then run `python tools/build.py`. Set `published: false` to remove a project from the generated website while preserving its source data and media. The generator updates project navigation to match the visible selection. Run `python tools/validate.py` before publishing.
 
 GitHub Pages serves `main/docs`. Updates pushed to `main` trigger publication; the public website follows once GitHub Pages finishes deploying. Check the deployment before treating an update as public.
 
