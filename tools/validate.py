@@ -12,8 +12,8 @@ class Page(HTMLParser):
     def handle_starttag(self,tag,attrs):
         attrs=dict(attrs)
         if attrs.get('class')=='frame':
-            self.frames.append(attrs.get('href'))
-            if attrs.get('data-position')=='center': self.active.append(attrs.get('href'))
+            self.frames.append(attrs.get('data-slug'))
+            if attrs.get('data-position')=='center': self.active.append(attrs.get('data-slug'))
         if attrs.get('class')=='thumb':
             self.thumbs.append((attrs.get('data-project'),'hidden' in attrs,attrs.get('aria-label'),attrs.get('aria-pressed')))
         if tag=='h1':self.h1+=1
@@ -39,8 +39,8 @@ expected_routes={root.resolve()/'index.html'} | {(root/'projects'/f"{p['slug']}.
 if set(pages)!=expected_routes:errors.append('Generated routes differ from published project selection')
 selection=[p for p in projects if p.get('published',True)]
 home=pages[(root/'index.html').resolve()]
-links=[f"projects/{p['slug']}.html" for p in selection]
-thumbs=[(str(j),j!=0,'Show '+im[1],str(i==0).lower()) for j,p in enumerate(selection) for i,im in enumerate(p['images'])]
+links=[p['slug'] for p in selection]
+thumbs=[(str(j),j!=0,'Show '+im[1],str(i==0).lower()) for j,p in enumerate(selection) for i,im in enumerate(([(2,'Corner Café animation')] if p['slug']=='corner-cafe' else [])+p['images'])]
 if home.frames!=links or home.active!=links[:1] or home.thumbs!=thumbs:
     errors.append('Project reel, active frame or thumbnail order differs from published selection')
 assert not errors,'\n'.join(errors)

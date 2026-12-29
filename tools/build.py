@@ -24,9 +24,9 @@ def head(title,description,prefix='',cover=5):
 <title>{esc(title)} · BLE</title><meta name="description" content="{esc(description)}"><meta property="og:title" content="{esc(title)} · BLE"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:image" content="https://ble4real.github.io/portafolio/{cover_url}"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/fonts/fonts.css"><link rel="stylesheet" href="{prefix}styles.css?v={versions['styles.css']}"><script defer src="{prefix}app.js?v={versions['app.js']}"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>'''
 def header(prefix=''):
-    return f'''<header class="site-header"><a class="brand" href="{prefix}index.html" aria-label="BLE home">BLE<i aria-hidden="true"></i><span>3D Artist &amp; Modeler</span></a></header>'''
+    return f'''<header class="site-header"><div class="brand">BLE<span>3D Artist &amp; Modeler</span></div></header>'''
 def footer(prefix=''):
-    return f'''<footer><a class="brand" href="{prefix}index.html">BLE</a><p>Juan Esteban Araujo Ortiz<br>Medellín, Colombia</p><a href="mailto:arajuanes405@gmail.com">Email BLE</a></footer>
+    return f'''
 <dialog class="lightbox" aria-label="Enlarged artwork"><button type="button" class="close-lightbox">Close image</button><img  alt=""><p></p></dialog></body></html>'''
 chevron='<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M3 16h25M17 5l11 11-11 11"/></svg>'
 
@@ -34,12 +34,21 @@ def frame(i,p):
     caption=next(im[1] for im in p['images'] if im[0]==p['cover'])
     position = 'center' if i==0 else 'next' if i==1 else 'prev' if i==len(projects)-1 else 'hidden'
     title=esc(p['title'])
-    return f'''<a class="frame" data-position="{position}" data-slug="{p['slug']}" href="projects/{p['slug']}.html" draggable="false" tabindex="{0 if i==0 else -1}" aria-hidden="{str(i!=0).lower()}">
+    movie='<video muted loop playsinline preload="none" poster="assets/image2.webp" src="assets/corner-cafe.mp4" aria-label="Corner Café assembly and orbit" hidden></video>' if p['slug']=='corner-cafe' else ''
+    return f'''<div class="frame" data-position="{position}" data-slug="{p['slug']}" data-title="{title}" aria-hidden="{str(i!=0).lower()}">
     <img draggable="false" src="{image(p['cover'])}" alt="{esc(caption)}" fetchpriority="{'high' if i==0 else 'auto'}">
-    <div class="frame-copy"><h2>{title}</h2></div></a>'''
+    {movie}</div>'''
 
-def thumb(i,im,project):
-    return f'''<button type="button" class="thumb" data-project="{project}" {'hidden' if project else ''} aria-label="Show {esc(im[1])}" aria-pressed="{str(i==0).lower()}">
+def gallery(j,p):
+    images=list(p['images'])
+    if p['slug']=='corner-cafe':
+        images.insert(0,(2,'Corner Café animation'))
+    return ''.join(thumb(i,im,j,len(images)) for i,im in enumerate(images))
+
+def thumb(i,im,project,count):
+    angle=(i/(count-1)-.5)*68 if count>1 else 0
+    movie='data-movie' if im[1]=='Corner Café animation' else ''
+    return f'''<button type="button" class="thumb" {movie} style="--angle:{angle:.2f}deg" data-project="{project}" {'hidden' if project else ''} aria-label="Show {esc(im[1])}" aria-pressed="{str(i==0).lower()}">
     <img draggable="false" alt="" src="{image(im[0])}"></button>'''
 
 index=head('3D modeling','Juan Esteban Araujo Ortiz (BLE). 3D art, stylized characters, UX/UI and interactive design. Based in Medellín, Colombia.')+header()+f'''
@@ -47,20 +56,23 @@ index=head('3D modeling','Juan Esteban Araujo Ortiz (BLE). 3D art, stylized char
 <h1 class="sr-only">Juan Esteban Araujo Ortiz · 3D modeling</h1>
 <div class="stage">
     <div class="frames">{''.join(frame(i,p) for i,p in enumerate(projects))}</div>
-    <div class="tape" aria-hidden="true"></div>
-    <svg class="doodles" aria-hidden="true" viewBox="0 0 150 140" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M45 32Q52 3 56 4T53 33L80 17 61 39 88 51 58 48 57 81 43 51 12 61 37 42 17 18Z"/>
-        <path d="M104 63Q101 88 84 90Q101 93 100 118Q106 94 126 92Q104 87 104 63Z"/>
-    </svg>
     <button type="button" class="step previous" aria-label="Previous project">{chevron}</button>
     <button type="button" class="step next" aria-label="Next project">{chevron}</button>
 </div>
+<div class="caption"><h2>{esc(projects[0]['title'])}</h2><button class="playback" type="button" aria-label="Pause animation" hidden></button></div>
 <div class="reel-bar" role="progressbar" aria-label="Project position" aria-valuemin="0" aria-valuemax="{len(projects)}" aria-valuenow="1"></div>
 <p class="sr-only" aria-live="polite" aria-atomic="true" id="current-frame"></p>
-<div class="stock"><div class="strip" role="group" aria-label="Choose a view">{''.join(thumb(i,im,j) for j,p in enumerate(projects) for i,im in enumerate(p['images']))}</div></div>
+<div class="stock"><div class="strip" role="group" aria-label="Choose a view">{''.join(gallery(j,p) for j,p in enumerate(projects))}</div></div>
 </section>
-<section id="about" class="profile" aria-labelledby="about-title"><div class="profile-title"><h2 id="about-title">Hi, I’m Juan.<br><span>Meet the person<br>behind the work.</span></h2></div><div class="profile-body"><p class="intro">I’m Juan Esteban Araujo Ortiz, also known as BLE, from Medellín, Colombia. I’m studying Ingeniería en Diseño de Entretenimiento Digital at Universidad Pontificia Bolivariana. My work brings together 3D art, UX/UI and interactive design.</p><p class="intro">I’m especially drawn to stylized characters: taking an idea from a sketch to a model, then giving it texture and form. I also explore how people interact with digital experiences, through interface design and creative coding.</p><h3>3D art &amp; animation</h3><p class="tools">Character design, modeling, UVs and texturing are my main focus, alongside props and environments. I also work with rigging, animation and real-time effects. Each project identifies any autorig assistance and assets made by others.</p><h3>UX/UI &amp; interactive design</h3><p class="tools">I design interfaces and prototypes in Figma, working with color, typography and the way people move through a screen. In a collaborative university project, I worked on interfaces for writing and browsing reviews.</p><a class="subtle-link" href="https://www.figma.com/design/lFUqKUUhGNSNw4LWYO39KG/Untitled?node-id=0-1&amp;p=f" target="_blank" rel="noopener noreferrer">Explore the UX/UI project in Figma</a><h3>Visual design &amp; creative coding</h3><p class="tools">My work also includes logo design in Illustrator and generative art with JavaScript and p5.js, exploring image, movement and interaction.</p><h3>Tools I work with</h3><p class="tools">Blender · Maya · Substance 3D Painter · Procreate · Unity · Figma · Illustrator · JavaScript / p5.js</p><p class="profile-name">Juan Esteban Araujo Ortiz · BLE<br>3D Art · UX/UI · Interactive Design<br>Medellín, Colombia</p></div></section>
-<section id="contact" class="contact"><h2>Get in touch.</h2><a class="contact-email" href="mailto:arajuanes405@gmail.com">arajuanes405@gmail.com</a></section></main>'''+footer()
+<section id="about" class="profile" aria-labelledby="about-title">
+<h2 id="about-title">Hi, I’m Juan.</h2>
+<p class="intro">I’m Juan Esteban Araujo Ortiz, also known as BLE, a 3D artist and designer from Medellín, Colombia. I study Ingeniería en Diseño de Entretenimiento Digital at Universidad Pontificia Bolivariana.</p>
+<div class="disciplines">
+<div><h3>3D art &amp; animation</h3><p>I take characters, props and environments from sketches to textured models. I also explore rigging, animation and real-time effects.</p><small>Blender · Maya · Substance 3D Painter · Unity</small></div>
+<div><h3>UX/UI &amp; visual design</h3><p>I design interfaces and interactive prototypes. For a university project, I helped design how people write and browse reviews.</p><small>Figma · Illustrator · Procreate</small><a class="subtle-link" href="https://www.figma.com/design/lFUqKUUhGNSNw4LWYO39KG/Untitled?node-id=0-1&amp;p=f" target="_blank" rel="noopener noreferrer">Explore the UX/UI project in Figma</a></div>
+<div><h3>Creative coding</h3><p>I use code to make generative art, exploring how movement and interaction change an image.</p><small>JavaScript · p5.js</small></div>
+</div></section>
+<section id="contact" class="contact"><h2>Get in touch.</h2><p>arajuanes405@gmail.com</p></section></main></body></html>'''
 (root/'index.html').write_text(index,encoding='utf-8')
 
 def figure(im,eager=False):

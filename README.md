@@ -12,7 +12,7 @@ GitHub Pages: repository Settings → Pages → Deploy from a branch → main �
 
 ## Content
 
-The original portfolio assets originate in BLE_Portfolio_Interactive_Final_v2.pptx. The Aizawa study is a new artist-created addition. Credits are retained on each project page. Vapo's supplied model has no textures. Acting-scene assets and Mixamo base models are attributed as provided. Do not infer a license granting reuse of portfolio artwork.
+The original portfolio assets originate in BLE_Portfolio_Interactive_Final_v2.pptx. The Aizawa study and the Corner Café assembly animation were supplied separately. Credits are retained on each project page. Vapo's supplied model has no textures. Acting-scene assets and Mixamo base models are attributed as provided. Do not infer a license granting reuse of portfolio artwork.
 
 ## Dependencies
 
@@ -21,7 +21,7 @@ The local model-viewer 4.3.1 bundle is from @google/model-viewer (Apache-2.0). F
 
 ## Project reel
 
-The home page projects the published selection into a carousel and a filmstrip with an animated project progress bar. Drag the large frame to switch projects. The filmstrip shows the active project’s images. Tap or swipe the strip to change views. Arrow keys follow focus. Open the central frame to visit the project. The profile and contact email follow the reel. The reel respects reduced motion and uses original cover assets. Its templates live in `tools/build.py`, interactions in `docs/app.js` and styles in `docs/styles.css`.
+The home page projects the published selection into a carousel and a filmstrip with an animated project progress bar. Drag the large frame to switch projects. The filmstrip shows the active project’s images. Tap or swipe the strip to change views. Arrow keys follow focus. The central frame stays on the homepage. Corner Café opens with the 360° assembly animation in docs/assets/corner-cafe.mp4. Use the play thumbnail to return to it. Project detail URLs remain available directly. The profile and contact email follow the reel. The reel respects reduced motion and uses original cover assets. Its templates live in `tools/build.py`, interactions in `docs/app.js` and styles in `docs/styles.css`.
 
 ## Current portfolio
 

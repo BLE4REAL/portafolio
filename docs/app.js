@@ -19,23 +19,37 @@
       track.append(preview);
     }
 
-    // Only move the strip, never the page, when changing frames.
-    function alignStrip(smooth) {
-      const thumb = thumbs[view];
-      strip.scrollTo({
-        left: thumb.offsetLeft + (thumb.offsetWidth - strip.clientWidth) / 2,
-        behavior: smooth && !reduced.matches ? 'smooth' : 'instant'
-      });
+    const movie = reel.querySelector('video');
+    const playback = reel.querySelector('.playback');
+    const caption = reel.querySelector('.caption h2');
+    function updatePlayback() {
+      playback.setAttribute('aria-label', movie.paused ? 'Play animation' : 'Pause animation');
+    }
+    if (movie) {
+      movie.onpause = movie.onplay = updatePlayback;
+      playback.onclick = () => movie.paused ? movie.play().catch(updatePlayback) : movie.pause();
     }
 
-    function selectView(index, smooth = true) {
+    function selectView(index) {
       view = (index + thumbs.length) % thumbs.length;
       thumbs.forEach((button,i) => button.setAttribute('aria-pressed', String(i === view)));
       const image = frames[current].querySelector('img');
       image.src = thumbs[view].querySelector('img').src;
       image.alt = thumbs[view].getAttribute('aria-label').slice(5);
-      reel.querySelector('#current-frame').textContent = frames[current].querySelector('h2').textContent + ', ' + image.alt + ', ' + (view + 1) + ' of ' + thumbs.length;
-      alignStrip(smooth);
+      reel.querySelector('#current-frame').textContent = frames[current].dataset.title + ', ' + image.alt + ', ' + (view + 1) + ' of ' + thumbs.length;
+      const animated = thumbs[view].hasAttribute('data-movie');
+      caption.textContent = frames[current].dataset.title;
+      stage.classList.toggle('portrait', animated);
+      playback.hidden = !animated;
+      if (movie) {
+        movie.hidden = !animated;
+        movie.pause();
+        if (animated) {
+          movie.currentTime = 0;
+          updatePlayback();
+          if (!reduced.matches) movie.play().catch(updatePlayback);
+        }
+      }
     }
 
     function show(index, smooth = true) {
@@ -46,7 +60,6 @@
       outgoing.alt = cover.getAttribute('aria-label').slice(5);
 
       current = (index + total) % total;
-      const moveFocus = frames.includes(document.activeElement);
       reel.classList.toggle('instant', !smooth);
       frames.forEach((frame, i) => {
         const offset = (i - current + total) % total;
@@ -54,11 +67,9 @@
         frame.dataset.position = active ? 'center' : offset === 1 ? 'next'
           : offset === total - 1 ? 'prev' : offset > total / 2 ? 'left' : 'right';
         if (active) frame.removeAttribute('aria-hidden');
-        frame.tabIndex = active ? 0 : -1;
 
       });
-      if (preview) preview.replaceChildren(frames[1 - current].querySelector('img').cloneNode());
-      if (moveFocus) frames[current].focus({preventScroll:true});
+      if (preview) preview.replaceChildren(galleries[1 - current].at(-1).querySelector('img').cloneNode());
       frames.forEach((frame,i) => { if (i !== current) frame.setAttribute('aria-hidden','true'); });
       thumbs = galleries[current];
       strip.replaceChildren(...thumbs);
@@ -131,7 +142,6 @@
     }
     swipe(stage);
     swipe(strip);
-    window.addEventListener('resize', () => alignStrip(false));
     show(0, false);
   }
   const dialog = document.querySelector('.lightbox');
