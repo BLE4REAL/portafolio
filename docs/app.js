@@ -2,7 +2,8 @@
   const reel = document.querySelector('.reel');
   if (reel) {
     const frames = [...reel.querySelectorAll('.frame')];
-    const thumbs = [...reel.querySelectorAll('.thumb')];
+    const galleries = frames.map((_, i) => [...reel.querySelectorAll('[data-project="' + i + '"]')]);
+    let thumbs = galleries[0], view = 0;
     const strip = reel.querySelector('.strip');
     const stage = reel.querySelector('.stage');
     const track = reel.querySelector('.frames');
@@ -21,15 +22,31 @@
 
     // Only move the strip, never the page, when changing frames.
     function alignStrip(smooth) {
-      const thumb = thumbs[current];
+      const thumb = thumbs[view];
       strip.scrollTo({
         left: thumb.offsetLeft + (thumb.offsetWidth - strip.clientWidth) / 2,
         behavior: smooth && !reduced.matches ? 'smooth' : 'instant'
       });
     }
 
+    function selectView(index, smooth = true) {
+      view = (index + thumbs.length) % thumbs.length;
+      thumbs.forEach((button,i) => button.setAttribute('aria-pressed', String(i === view)));
+      const image = frames[current].querySelector('img');
+      image.src = thumbs[view].querySelector('img').src;
+      image.alt = thumbs[view].getAttribute('aria-label').slice(5);
+      reel.querySelector('.counter').innerHTML = '<b>' + number(view + 1) + '</b> / ' + number(thumbs.length);
+      reel.querySelector('#current-frame').textContent = frames[current].querySelector('h2').textContent + ', ' + image.alt + ', ' + (view + 1) + ' of ' + thumbs.length;
+      alignStrip(smooth);
+    }
+
     function show(index, smooth = true) {
       const total = frames.length;
+      const cover = thumbs[0];
+      const outgoing = frames[current].querySelector('img');
+      outgoing.src = cover.querySelector('img').src;
+      outgoing.alt = cover.getAttribute('aria-label').slice(5);
+      thumbs.forEach(button => button.hidden = true);
       current = (index + total) % total;
       const moveFocus = frames.includes(document.activeElement);
       reel.classList.toggle('instant', !smooth);
@@ -40,20 +57,19 @@
           : offset === total - 1 ? 'prev' : offset > total / 2 ? 'left' : 'right';
         if (active) frame.removeAttribute('aria-hidden');
         frame.tabIndex = active ? 0 : -1;
-        thumbs[i].setAttribute('aria-pressed', String(active));
+
       });
       if (preview) preview.replaceChildren(frames[1 - current].querySelector('img').cloneNode());
       if (moveFocus) frames[current].focus({preventScroll:true});
       frames.forEach((frame,i) => { if (i !== current) frame.setAttribute('aria-hidden','true'); });
-      const title = frames[current].querySelector('h2').textContent;
-      reel.querySelector('.counter b').textContent = number(current + 1);
-      reel.querySelector('#current-frame').textContent = title + ', ' + (current + 1) + ' of ' + total;
-      alignStrip(smooth);
+      thumbs = galleries[current];
+      thumbs.forEach(button => button.hidden = false);
+      selectView(0, false);
     }
 
     reel.querySelector('.next').onclick = e => show(current + 1, !!e.detail);
     reel.querySelector('.previous').onclick = e => show(current - 1, !!e.detail);
-    thumbs.forEach((thumb,i) => thumb.onclick = e => show(i, !!e.detail));
+    galleries.forEach(group => group.forEach((thumb,i) => thumb.onclick = e => selectView(i, !!e.detail)));
     frames.forEach((frame,i) => frame.addEventListener('click', e => {
       if (i === current) return;
       e.preventDefault();
@@ -64,8 +80,11 @@
       if (!reel.contains(e.target) && (e.target !== document.body || stage.getBoundingClientRect().bottom < 0)) return;
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
-      show(current + (e.key === 'ArrowLeft' ? -1 : 1), false);
-      if (thumbs.includes(e.target)) thumbs[current].focus({preventScroll:true});
+      const delta = e.key === 'ArrowLeft' ? -1 : 1;
+      if (thumbs.includes(e.target)) {
+        selectView(view + delta, false);
+        thumbs[view].focus({preventScroll:true});
+      } else show(current + delta, false);
     });
 
     // Wait for horizontal intent so taps follow links and vertical swipes still scroll.
@@ -87,7 +106,7 @@
           reel.classList.remove('instant');
           track.classList.add('dragging');
         }
-        if (!reduced.matches) track.style.transform = 'translateX(' + Math.tanh(dx / 230) * 150 + 'px)';
+        if (area === stage && !reduced.matches) track.style.transform = 'translateX(' + Math.tanh(dx / 230) * 150 + 'px)';
       });
       function release(e) {
         // Capturing on the parent releases implicit touch capture on its child.
@@ -99,7 +118,8 @@
         track.classList.remove('dragging');
         track.style.transform = '';
         if (moved && e.type === 'pointerup' && (Math.abs(dx) > 44 || (Math.abs(dx) > 14 && speed > .35))) {
-          show(current - Math.sign(dx));
+          if (area === strip) selectView(view - Math.sign(dx));
+          else show(current - Math.sign(dx));
         }
       }
       ['pointerup','pointercancel','lostpointercapture'].forEach(event => area.addEventListener(event,release));

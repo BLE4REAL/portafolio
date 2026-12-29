@@ -15,7 +15,7 @@ class Page(HTMLParser):
             self.frames.append(attrs.get('href'))
             if attrs.get('data-position')=='center': self.active.append(attrs.get('href'))
         if attrs.get('class')=='thumb':
-            self.thumbs.append((attrs.get('aria-label'),attrs.get('aria-pressed')))
+            self.thumbs.append((attrs.get('data-project'),'hidden' in attrs,attrs.get('aria-label'),attrs.get('aria-pressed')))
         if tag=='h1':self.h1+=1
         if 'id' in attrs:self.ids.add(attrs['id'])
         for k in ('href','src','poster'):
@@ -40,7 +40,7 @@ if set(pages)!=expected_routes:errors.append('Generated routes differ from publi
 selection=[p for p in projects if p.get('published',True)]
 home=pages[(root/'index.html').resolve()]
 links=[f"projects/{p['slug']}.html" for p in selection]
-thumbs=[('Show '+p['title'],str(i==0).lower()) for i,p in enumerate(selection)]
+thumbs=[(str(j),j!=0,'Show '+im[1],str(i==0).lower()) for j,p in enumerate(selection) for i,im in enumerate(p['images'])]
 if home.frames!=links or home.active!=links[:1] or home.thumbs!=thumbs:
     errors.append('Project reel, active frame or thumbnail order differs from published selection')
 assert not errors,'\n'.join(errors)

@@ -37,9 +37,9 @@ def frame(i,p):
     <img draggable="false" src="{image(p['cover'])}" alt="{esc(caption)}" fetchpriority="{'high' if i==0 else 'auto'}">
     <div class="frame-copy"><h2>{title}</h2></div></a>'''
 
-def thumb(i,p):
-    return f'''<button type="button" class="thumb" aria-label="Show {esc(p['title'])}" aria-pressed="{str(i==0).lower()}">
-    <img draggable="false" alt="" src="{image(p['cover'])}"><span>{i+1:02}</span></button>'''
+def thumb(i,im,project):
+    return f'''<button type="button" class="thumb" data-project="{project}" {'hidden' if project else ''} aria-label="Show {esc(im[1])}" aria-pressed="{str(i==0).lower()}">
+    <img draggable="false" alt="" src="{image(im[0])}"><span>{i+1:02}</span></button>'''
 
 index=head('3D modeling','Juan Esteban Araujo Ortiz (BLE). 3D art, stylized characters, UX/UI and interactive design. Based in Medellín, Colombia.')+header()+f'''
 <main id="main"><section class="reel" aria-label="Project reel" aria-roledescription="carousel">
@@ -54,10 +54,10 @@ index=head('3D modeling','Juan Esteban Araujo Ortiz (BLE). 3D art, stylized char
     <button type="button" class="step previous" aria-label="Previous project">{chevron}</button>
     <button type="button" class="step next" aria-label="Next project">{chevron}</button>
 </div>
-<div class="reel-bar"><h2>{spark}Project reel</h2><div class="rule"></div>
-    <div class="counter" aria-hidden="true"><b>01</b> / {len(projects):02}</div>
+<div class="reel-bar"><h2>{spark}Project views</h2><div class="rule"></div>
+    <div class="counter" aria-hidden="true"><b>01</b> / {len(projects[0]['images']):02}</div>
     <p class="sr-only" aria-live="polite" aria-atomic="true" id="current-frame"></p></div>
-<div class="stock"><div class="strip" role="group" aria-label="Choose a project">{''.join(thumb(i,p) for i,p in enumerate(projects))}</div></div>
+<div class="stock"><div class="strip" role="group" aria-label="Choose a view">{''.join(thumb(i,im,j) for j,p in enumerate(projects) for i,im in enumerate(p['images']))}</div></div>
 </section>
 <section id="about" class="profile" aria-labelledby="about-title"><div class="profile-title"><h2 id="about-title">Hi, I’m Juan.<br><span>Meet the person<br>behind the work.</span></h2></div><div class="profile-body"><p class="intro">I’m Juan Esteban Araujo Ortiz, also known as BLE, from Medellín, Colombia. I’m studying Ingeniería en Diseño de Entretenimiento Digital at Universidad Pontificia Bolivariana. My work brings together 3D art, UX/UI and interactive design.</p><p class="intro">I’m especially drawn to stylized characters: taking an idea from a sketch to a model, then giving it texture and form. I also explore how people interact with digital experiences, through interface design and creative coding.</p><h3>3D art &amp; animation</h3><p class="tools">Character design, modeling, UVs and texturing are my main focus, alongside props and environments. I also work with rigging, animation and real-time effects. Each project identifies any autorig assistance and assets made by others.</p><h3>UX/UI &amp; interactive design</h3><p class="tools">I design interfaces and prototypes in Figma, working with color, typography and the way people move through a screen. In a collaborative university project, I worked on interfaces for writing and browsing reviews.</p><a class="subtle-link" href="https://www.figma.com/design/lFUqKUUhGNSNw4LWYO39KG/Untitled?node-id=0-1&amp;p=f" target="_blank" rel="noopener noreferrer">Explore the UX/UI project in Figma</a><h3>Visual design &amp; creative coding</h3><p class="tools">My work also includes logo design in Illustrator and generative art with JavaScript and p5.js, exploring image, movement and interaction.</p><h3>Tools I work with</h3><p class="tools">Blender · Maya · Substance 3D Painter · Procreate · Unity · Figma · Illustrator · JavaScript / p5.js</p><p class="profile-name">Juan Esteban Araujo Ortiz · BLE<br>3D Art · UX/UI · Interactive Design<br>Medellín, Colombia</p></div></section>
 <section id="contact" class="contact"><h2>Get in touch.</h2><a class="contact-email" href="mailto:arajuanes405@gmail.com">arajuanes405@gmail.com</a></section></main>'''+footer()
