@@ -7,9 +7,15 @@ root=Path(__file__).resolve().parents[1]/'docs'
 class Page(HTMLParser):
     def __init__(self,path):
         super().__init__();self.refs=[];self.ids=set();self.h1=0
+        self.frames=[];self.thumbs=[];self.active=[]
         self.feed(path.read_text(encoding='utf-8'))
     def handle_starttag(self,tag,attrs):
         attrs=dict(attrs)
+        if attrs.get('class')=='frame':
+            self.frames.append(attrs.get('href'))
+            if attrs.get('data-position')=='center': self.active.append(attrs.get('href'))
+        if attrs.get('class')=='thumb':
+            self.thumbs.append((attrs.get('aria-label'),attrs.get('aria-pressed')))
         if tag=='h1':self.h1+=1
         if 'id' in attrs:self.ids.add(attrs['id'])
         for k in ('href','src','poster'):
@@ -31,5 +37,11 @@ if missing:errors.append(f'Missing preserved source media: {missing}')
 projects=json.loads((root.parent/'content/projects.json').read_text(encoding='utf-8'))
 expected_routes={root.resolve()/'index.html'} | {(root/'projects'/f"{p['slug']}.html").resolve() for p in projects if p.get('published',True)}
 if set(pages)!=expected_routes:errors.append('Generated routes differ from published project selection')
+selection=[p for p in projects if p.get('published',True)]
+home=pages[(root/'index.html').resolve()]
+links=[f"projects/{p['slug']}.html" for p in selection]
+thumbs=[('Show '+p['title'],str(i==0).lower()) for i,p in enumerate(selection)]
+if home.frames!=links or home.active!=links[:1] or home.thumbs!=thumbs:
+    errors.append('Project reel, active frame or thumbnail order differs from published selection')
 assert not errors,'\n'.join(errors)
-print(f'PASS: {len(pages)} selected routes, local links and anchors; original media and Aizawa assets preserved.')
+print(f'PASS: {len(pages)} selected routes, project reel, local links and anchors; original media and Aizawa assets preserved.')

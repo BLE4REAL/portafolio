@@ -18,11 +18,11 @@ def image(asset,prefix=''):
 def head(title,description,prefix='',cover=4):
     cover_url=image(cover)
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#191c1e">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10090b">
 <title>{esc(title)} · BLE</title><meta name="description" content="{esc(description)}"><meta property="og:title" content="{esc(title)} · BLE"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:image" content="https://ble4real.github.io/portafolio/{cover_url}"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/fonts/fonts.css"><link rel="stylesheet" href="{prefix}styles.css"><script defer src="{prefix}app.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>'''
 def header(prefix=''):
-    return f'''<header class="site-header"><a class="brand" href="{prefix}index.html" aria-label="BLE home">BLE<span>3D Artist &amp; Modeler</span></a><nav aria-label="Main navigation"><a href="{prefix}index.html#work">Work</a><a href="{prefix}index.html#studies">Studies</a><a href="{prefix}index.html#about">About me</a><a href="{prefix}index.html#contact">Contact</a></nav></header>'''
+    return f'''<header class="site-header"><a class="brand" href="{prefix}index.html" aria-label="BLE home">BLE<i aria-hidden="true"></i><span>3D Artist &amp; Modeler</span></a><nav aria-label="Main navigation"><a href="{prefix}index.html#work">Work</a><a href="{prefix}index.html#studies">Studies</a><a href="{prefix}index.html#about">About me</a><a href="{prefix}index.html#contact">Contact{arrow}</a></nav></header>'''
 def footer(prefix=''):
     return f'''<footer><a class="brand" href="{prefix}index.html">BLE</a><p>Juan Esteban Araujo Ortiz<br>Medellín, Colombia</p><a href="https://www.artstation.com/ble4real" target="_blank" rel="noopener noreferrer">ArtStation</a><a href="mailto:arajuanes405@gmail.com">Email BLE</a></footer>
 <dialog class="lightbox" aria-label="Enlarged artwork"><button type="button" class="close-lightbox">Close image</button><img src="{prefix}assets/image4.webp" alt=""><p></p></dialog></body></html>'''
@@ -30,10 +30,42 @@ def card(p):
     caption=next(im[1] for im in p['images'] if im[0]==p['cover'])
     label='Original concept · 3D in development' if p['slug']=='cheni' else p['kind']
     return f'''<a class="project-item" href="projects/{p['slug']}.html" data-category="{p['group']}"><div class="project-image {'portrait' if p['cover'] in (1,24) else ''}"><img src="{image(p['cover'])}" alt="{esc(caption)}" loading="lazy" width="900" height="600"></div><div class="project-label"><h3>{esc(p['title'])}</h3><span>{esc(label)}</span></div></a>'''
-cheni_control='<button type="button" aria-pressed="false" data-feature="cheni">CHENI</button>' if any(p['slug']=='cheni' for p in projects) else ''
+arrow='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>'
+spark='<svg aria-hidden="true" viewBox="0 0 80 80" fill="currentColor"><path d="M38 0h5l3 26 22-17 4 5-17 21 25 2v6l-25 3 17 20-5 5-21-16-3 25h-6l-3-25L13 72l-5-5 17-21-25-3v-6l25-3L9 13l4-5 21 18Z"/></svg>'
+chevron='<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M3 16h25M17 5l11 11-11 11"/></svg>'
+
+def frame(i,p):
+    caption=next(im[1] for im in p['images'] if im[0]==p['cover'])
+    position = 'center' if i==0 else 'next' if i==1 else 'prev' if i==len(projects)-1 else 'hidden'
+    title=esc(p['title'])
+    return f'''<a class="frame" data-position="{position}" data-slug="{p['slug']}" href="projects/{p['slug']}.html" draggable="false" tabindex="{0 if i==0 else -1}" aria-hidden="{str(i!=0).lower()}">
+    <img draggable="false" src="{image(p['cover'])}" alt="{esc(caption)}" fetchpriority="{'high' if i==0 else 'auto'}">
+    <div class="frame-copy"><h2>{title}</h2><p>{esc(p['kind'])}</p>
+    <span class="open-project">View project {arrow}</span></div></a>'''
+
+def thumb(i,p):
+    return f'''<button type="button" class="thumb" aria-label="Show {esc(p['title'])}" aria-pressed="{str(i==0).lower()}">
+    <img draggable="false" alt="" src="{image(p['cover'])}"><span>{i+1:02}</span></button>'''
+
 filters=''.join(f'<button type="button" aria-pressed="{str(c=="All").lower()}" class="{"active" if c=="All" else ""}" data-filter="{c}">{c}</button>' for c in ['All','Characters','Props','Environments','Motion','Studies'] if c in {'All','Studies'} or any(p['group']==c for p in projects))
 index=head('Stylized characters & 3D modeling','Juan Esteban Araujo Ortiz (BLE). 3D art, stylized characters, UX/UI and interactive design. Based in Medellín, Colombia.')+header()+f'''
-<main id="main"><section class="exhibition" aria-labelledby="hero-title"><div class="exhibition-art"><img id="featured-image" src="assets/image4.webp" alt="VERT — stylized character render by BLE" width="1600" height="900" fetchpriority="high"></div><div class="exhibition-copy"><h1 id="hero-title">Stylized characters.<br>3D modeling.</h1><p>Juan Esteban Araujo Ortiz · BLE<br>3D artist, UX/UI &amp; interactive designer.</p><a id="featured-link" class="button primary" href="projects/vert.html">Explore VERT</a></div><div class="stage-controls" aria-label="Featured work"><span>On display</span><button type="button" class="active" aria-pressed="true" data-feature="vert">VERT</button>{cheni_control}<button type="button" aria-pressed="false" data-feature="chest">CHEST</button></div></section>
+<main id="main"><section class="reel" aria-label="Project reel" aria-roledescription="carousel">
+<h1 class="sr-only">Juan Esteban Araujo Ortiz · Stylized characters and 3D modeling</h1>
+<div class="stage">
+    <div class="frames">{''.join(frame(i,p) for i,p in enumerate(projects))}</div>
+    <div class="tape" aria-hidden="true"></div>
+    <svg class="doodles" aria-hidden="true" viewBox="0 0 150 140" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M45 32Q52 3 56 4T53 33L80 17 61 39 88 51 58 48 57 81 43 51 12 61 37 42 17 18Z"/>
+        <path d="M104 63Q101 88 84 90Q101 93 100 118Q106 94 126 92Q104 87 104 63Z"/>
+    </svg>
+    <button type="button" class="step previous" aria-label="Previous project">{chevron}</button>
+    <button type="button" class="step next" aria-label="Next project">{chevron}</button>
+</div>
+<div class="reel-bar"><h2>{spark}Project reel</h2><div class="rule"></div>
+    <div class="counter" aria-hidden="true"><b>01</b> / {len(projects):02}</div>
+    <p class="sr-only" aria-live="polite" aria-atomic="true" id="current-frame"></p></div>
+<div class="stock"><div class="strip" role="group" aria-label="Choose a project">{''.join(thumb(i,p) for i,p in enumerate(projects))}</div></div>
+</section>
 <section id="work" class="work-section" aria-labelledby="work-title"><div class="section-heading"><h2 id="work-title">Selected work.</h2><p>Character work first, with a stylized prop and an environment.</p></div><div class="filters" role="group" aria-label="Filter all projects">{filters}</div><p id="filter-status" class="sr-only" aria-live="polite">{len(projects)} projects shown</p><div class="project-grid selected-grid">{''.join(card(p) for p in projects if p['featured'])}</div><p class="selected-empty" hidden>No selected projects in this category. See Studies &amp; exploration below.</p></section>
 <section id="studies" class="work-section studies-section" aria-labelledby="studies-title"><div class="section-heading"><h2 id="studies-title">Studies &amp; exploration</h2><p>Robot design and procedural exploration.</p></div><div class="project-grid studies-grid">{''.join(card(p) for p in projects if not p['featured'])}</div><p class="studies-empty" hidden>No studies in this category.</p></section>
 <section id="about" class="profile" aria-labelledby="about-title"><div class="profile-title"><h2 id="about-title">Hi, I’m Juan.<br><span>Meet the person<br>behind the work.</span></h2></div><div class="profile-body"><p class="intro">I’m Juan Esteban Araujo Ortiz, also known as BLE, from Medellín, Colombia. I’m studying Ingeniería en Diseño de Entretenimiento Digital at Universidad Pontificia Bolivariana. My work brings together 3D art, UX/UI and interactive design.</p><p class="intro">I’m especially drawn to stylized characters: taking an idea from a sketch to a model, then giving it texture and form. I also explore how people interact with digital experiences, through interface design and creative coding.</p><h3>3D art &amp; animation</h3><p class="tools">Character design, modeling, UVs and texturing are my main focus, alongside props and environments. I also work with rigging, animation and real-time effects. Each project identifies any autorig assistance and assets made by others.</p><h3>UX/UI &amp; interactive design</h3><p class="tools">I design interfaces and prototypes in Figma, working with color, typography and the way people move through a screen. In a collaborative university project, I worked on interfaces for writing and browsing reviews.</p><a class="subtle-link" href="https://www.figma.com/design/lFUqKUUhGNSNw4LWYO39KG/Untitled?node-id=0-1&amp;p=f" target="_blank" rel="noopener noreferrer">Explore the UX/UI project in Figma</a><h3>Visual design &amp; creative coding</h3><p class="tools">My work also includes logo design in Illustrator and generative art with JavaScript and p5.js, exploring image, movement and interaction.</p><h3>Tools I work with</h3><p class="tools">Blender · Maya · Substance 3D Painter · Procreate · Unity · Figma · Illustrator · JavaScript / p5.js</p><p class="profile-name">Juan Esteban Araujo Ortiz · BLE<br>3D Art · UX/UI · Interactive Design<br>Medellín, Colombia</p></div></section>

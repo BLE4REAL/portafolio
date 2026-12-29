@@ -1,33 +1,37 @@
 ---
 name: BLE Portfolio
-description: Graphite exhibition for stylized 3D worlds and characters
+description: A 3D portfolio with diffuse red light, cream poster lettering and a numbered film reel
 colors:
-  accent: "#ff7964"
-  accent-hover: "#ff9585"
-  bg: "#191c1e"
-  surface: "#232729"
-  text: "#f3f0e7"
-  muted: "#b7b8b4"
-  line: "#44484a"
-  media-bg: "#101315"
+  red: "#ff243e"
+  accent: "#ff5161"
+  action: "#d90b2b"
+  action-hover: "#e10d2e"
+  white: "#ffffff"
+  text: "#fff5e6"
+  muted: "#cebcba"
+  bg: "#10090b"
+  surface: "#211014"
+  ink: "#0b0709"
+  line: "#55333a"
 typography:
   display:
-    fontFamily: "Barlow Condensed, sans-serif"
-    fontSize: "clamp(3.4rem, 7.6vw, 6rem)"
-    fontWeight: 600
-    lineHeight: 1.03
-    letterSpacing: "-0.02em"
+    fontFamily: "Archivo Black, sans-serif"
+    fontSize: "clamp(54px, calc(var(--width) * .126), 136px)"
+    fontWeight: 400
+    lineHeight: 0.94
+    letterSpacing: "-.04em"
   headline:
-    fontFamily: "Barlow Condensed, sans-serif"
-    fontSize: "clamp(2.7rem, 5vw, 4.7rem)"
-    fontWeight: 600
-    lineHeight: 1.03
-    letterSpacing: "-0.02em"
+    fontFamily: "Archivo Black, sans-serif"
+    fontSize: "clamp(2.2rem, 4vw, 4rem)"
+    fontWeight: 400
+    lineHeight: 1.02
+    letterSpacing: "-.04em"
   title:
-    fontFamily: "Manrope, sans-serif"
-    fontSize: "19px"
-    fontWeight: 600
-    lineHeight: 1.35
+    fontFamily: "Archivo Black, sans-serif"
+    fontSize: "20px"
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: "-.03em"
   body:
     fontFamily: "Manrope, sans-serif"
     fontSize: "16px"
@@ -35,137 +39,164 @@ typography:
     lineHeight: 1.65
   label:
     fontFamily: "Manrope, sans-serif"
-    fontSize: "14px"
+    fontSize: "15px"
     fontWeight: 700
+  number:
+    fontFamily: "Barlow Condensed, sans-serif"
+    fontSize: "16px"
+    fontWeight: 700
+    lineHeight: 1
 rounded:
   sharp: "0"
   control: "4px"
+  action: "6px"
+  frame: "12px"
+  contact: "30px"
+  circle: "50%"
 spacing:
   compact: "8px"
-  label: "18px"
+  strip-gap: "12px"
+  caption: "16px"
   inset: "24px"
   gutter: "32px"
   section-heading: "40px"
   gallery-row: "64px"
 components:
+  frame:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.frame}"
+  frame-title:
+    textColor: "{colors.text}"
+    typography: "{typography.display}"
   button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.bg}"
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.white}"
     typography: "{typography.label}"
+    rounded: "{rounded.action}"
+    height: "clamp(44px, 5.7vh, 54px)"
+    padding: "0 21px"
+  button-primary-hover:
+    backgroundColor: "{colors.action-hover}"
+    textColor: "{colors.white}"
+  reel-step:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.circle}"
+    width: "clamp(48px, 4.2vw, 72px)"
+    padding: "0"
+  thumb-number-active:
+    backgroundColor: "{colors.red}"
+    textColor: "{colors.ink}"
+    typography: "{typography.number}"
+    padding: "5px 11px 6px 8px"
+  navigation:
+    textColor: "{colors.text}"
+    typography: "{typography.label}"
+  navigation-contact:
+    textColor: "{colors.text}"
+    rounded: "{rounded.contact}"
+    padding: "0 20px"
+  filter:
+    backgroundColor: "transparent"
+    textColor: "{colors.muted}"
+    padding: "10px 0"
+  filter-active:
+    backgroundColor: "transparent"
+    textColor: "{colors.text}"
+    padding: "10px 0"
+  project-image:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.sharp}"
+  button-model:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.control}"
     padding: "13px 24px"
-  button-primary-hover:
-    backgroundColor: "{colors.accent-hover}"
-    textColor: "{colors.bg}"
-    rounded: "{rounded.control}"
   button-close:
     backgroundColor: "transparent"
     textColor: "{colors.text}"
     rounded: "{rounded.control}"
     padding: "8px 14px"
-  navigation:
-    textColor: "{colors.text}"
-  filter:
-    backgroundColor: "transparent"
-    textColor: "{colors.muted}"
-    padding: "8px 0"
-  filter-active:
-    backgroundColor: "transparent"
-    textColor: "{colors.text}"
-    padding: "8px 0"
-  work-selector:
-    backgroundColor: "transparent"
-    textColor: "{colors.muted}"
-    padding: "10px 0"
-  work-selector-active:
-    backgroundColor: "transparent"
-    textColor: "{colors.text}"
-    padding: "10px 0"
-  project-card:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.sharp}"
 ---
-# Design System: BLE Portfolio
+
+# BLE Portfolio
 
 ## Overview
 
-**Creative North Star: "Graphite Exhibition"**
+**Creative North Star: "Red Film Reel"**
 
-Graphite Exhibition gives BLE's stylized characters and environments the scale of a screening room. Warm white condensed headlines sit against graphite; coral identifies actions and selected states. Artwork supplies the remaining color and visual complexity.
+BLE presents each 3D project as a frame of film. Diffuse red light falls across a dark grid with fine grain. A strip of checker tape and a pair of drawn highlights mark the corners of the featured render.
 
-The interface uses flat exhibit surfaces, generous intervals and compact reading text. Rectangular media frames hold the work; quiet controls support exploring images, films and orbitable models.
+Cream poster lettering leans forward over the image. The numbered strip gives visitors a way to browse by sight. In the catalog and case studies, the lettering and red details continue while the artwork, process notes and credits take more space.
 
-**Key Characteristics:**
+**Key characteristics**
 
-- Graphite surfaces and warm white reading text.
-- Condensed display type paired with open sans-serif body text.
-- Coral actions and selected-state underlines.
-- Large rectangular artwork, flat depth and restrained motion.
+- Diffuse red light on dark film stock.
+- Cream display type with crisp offset shadows.
+- A centered frame with angled neighbors and numbered thumbnails.
+- Original artwork colors and readable, upright captions.
 
 ## Colors
 
-A charcoal neutral field allows the supplied work to remain the visual authority.
-
 ### Primary
 
-Coral accent marks primary actions, links, emphasis and the selected control. Its lighter hover value signals interactivity.
+Signal red marks the current thumbnail, navigation stroke, checker tape and star motifs. Rose red carries links, hover text, the active filter line and the model loader. Crimson pairs with white on the project action. The brighter hover crimson also fills the circular arrows and Contact link on fine pointers.
 
 ### Neutral
 
-Graphite background carries the page. The raised graphite surface groups contact and media; dark media background supports films and models. Warm white carries reading text, muted gray carries supporting metadata, and the line color separates sections.
+Cream carries titles, reading text and focus outlines. Dusty pink carries metadata. Near-black burgundy forms the page, with wine behind contact details and project images. Ink grounds media and arrow controls. Thin wine-colored rules divide credits and pagination.
 
-**The Artwork Color Rule.** Let the work supply the broad color range; use coral for actions, emphasis and selected states.
+**The Artwork Color Rule.** Keep the red lighting on the surrounding stock. Preserve the original colors in the full artwork view.
 
 ## Typography
 
-Barlow Condensed supplies the large display and headline roles; Manrope supplies body, titles and controls. Both use sans-serif fallback. The display is tightly tracked and balanced, while reading text remains open and calm.
+Use locally hosted Archivo Black at its regular weight for the BLE mark, headings and project names. Reel titles use uppercase letters, a −4° rotation and a −10° skew. Their size follows the frame width (`--width`). Long names use 6.2% of that width and a looser line height of 1.02. On phones, short titles use `clamp(56px, 17vw, 90px)` and long ones use `clamp(22px, 7.15vw, 43px)`.
 
-The frontmatter records the default display, headline, project-card title, body and primary-control roles. Individual project headings use a wider display clamp, and profile/contact headings have their own observed large-size variants. Supporting labels and captions range from 12px to 14px; card titles reduce to 17px on phones. Body paragraphs are limited to 70ch, with project introductions limited to 58ch.
+Section and case headings lean by −6°. Catalog titles stay upright and shrink to 17px on small phones. Use Manrope for body copy, navigation, actions and credits. Keep project introductions within 58ch and captions within 65ch. Barlow Condensed sets the thumbnail numbers and the tabular reel counter.
 
 ## Layout
 
-The desktop work index uses a twelve-column grid with alternating seven/five and six/six spans. Filtering restores equal six-column spans. Horizontal gutters use the gutter token; rows use the gallery-row token. Main content uses responsive outer padding of max(32px, 7vw); section gaps are intentionally larger than the internal rhythm.
+The masthead and strip share a centered width of `min(88vw, 1480px)`. The stage is 1.85 times as wide as it is tall. Its width is `min(65vw, max(48vw, 101svh), 1150px)`. Place copy 6% from the left and 9% above the bottom. At desktop aspect ratios of 5:3 or wider, tighten vertical gaps and widen the thumbnails to 2.2:1.
 
-At 900px the header contracts, metadata stacks and process notes become two columns. At 600px the index and galleries become single-column, main content uses the inset token, profile stacks and the stage becomes a portrait composition with artwork above the copy. The first project-gallery artwork spans both columns on larger screens. Images in inspection views use containment so the work remains legible.
+- At 980px and below, hide the brand subtitle, set the stage to 74vw and narrow the strip gaps.
+- At 700px and below, use a 90vw masthead and an 83vw portrait stage with a 0.83 aspect ratio and 560px height limit. The image usually fills the top 76%. Anchor copy 8% from the left and 6% above the bottom. Let the strip scroll to the screen edges with 5vw insets.
 
-The exhibition uses viewport-aware height bounded by minimum and maximum heights. Model viewing occupies 580px on larger screens and 400px on phones.
+The catalog uses twelve columns with 32px gutters and 64px row gaps. Selected work spans four columns per item. Studies and filtered results span six. Case galleries use two columns with a full-width opening image, except in process galleries. At 900px the profile and case overview gaps tighten. At 600px the catalog, profile, process notes and galleries stack with 24px page insets. Model viewers shrink from 580px to 400px tall.
 
 ## Elevation & Depth
 
-The interface has no drop shadows. Tonal changes, artwork overlays, whitespace and thin section rules create depth. The exhibition uses dark gradients to preserve text contrast; the image dialog uses a dark translucent backdrop. These are contextual media treatments rather than general card decoration.
+Two red pools of light enter from opposite edges behind a 54px grid and grain. The center frame casts a soft shadow. Its neighbors pivot 32° around their inner edges, compress vertically to 80% and rest at 72% opacity. A gradient darkens the title area and deepens toward the bottom on phones.
 
-**The Flat Exhibit Rule.** Separate surfaces through tone, spacing and thin rules; do not add interface drop shadows.
+The title has sharp red and dark offsets. Section headings use a single red offset. Catalog images sit flat. The modal dims the page behind it to keep the entire artwork visible.
 
 ## Shapes
 
-Media frames, project cards and the image dialog have square corners. Primary and close controls use the control radius. Thin borders and selected-state underlines provide structure; frames avoid enclosing every item in an outlined box.
+Use rounded frames on the reel, smaller corners on thumbnails and square edges in the catalog and lightbox. Circular arrows overlap the stage edges. The desktop Contact outline forms a capsule. Torn checker tape, clipped number tabs and uneven strokes give the reel its printed character.
 
 ## Components
 
-Primary links are solid coral with graphite text and compact softened corners. Hover lightens coral; press compresses to 0.97 scale. Keyboard focus uses a 2px coral outline offset by 6px. The close-image button is transparent with a thin line-colored border.
+### Navigation and focus
 
-Navigation is compact text, coral on hover, with a short underline reveal on fine-pointer devices. Filters use muted text at rest and warm white with a thin coral underline when active. The work selector follows the same language with a thicker selected underline and semibold text. These controls expose their selected state through aria-pressed.
+Underline the active section with a short angled red stroke. On phones, keep the four links in one row and replace the Contact outline with a red arrow. Keyboard focus uses a 3px cream outline with a 4px offset. The center frame uses 6px and thumbnails use white at zero offset.
 
-Project cards combine a rectangular image and a separate title/metadata row. Fine motion uses a 1.035 image zoom over 550ms and a coral title hover. Filters hide unmatched projects immediately and announce the visible count.
+### Reel and filmstrip
 
-The featured-work selector decodes incoming artwork before swapping its image, accessible description and link. The outgoing layer dissolves over 180ms with ease-out; newer requests supersede older requests. Reduced motion swaps immediately. General control transitions use 180ms, with the source easing curve for transforms.
+The center frame is one project link, including the View project label and diagonal arrow. Selecting a neighbor brings it to the center. Support horizontal dragging, arrow buttons, keyboard arrows and numbered thumbnails. Keep vertical page scrolling and pinch zoom available. Arrow buttons measure 44px on phones.
 
-Images open in a native modal dialog with explicit close, Escape support and focus restoration. Films use native video controls. Model-viewer keeps a poster until the user requests the real model, exposes loading progress and shows an error with a direct-file fallback when needed.
+Update the counter and pressed thumbnail together. The active thumbnail has a 3px inset red outline, full image opacity and a red number tab. The strip has perforations along both edges. Frame transforms take 420ms and the dragging track settles over 340ms. Reduced motion removes transitions, smooth scrolling and drag displacement.
 
-**The Motion Access Rule.** Honor reduced motion with immediate state changes and no image zoom or button compression.
+### Catalog and inspection
+
+Filters use muted text, a cream selected label and a rose underline. Project images zoom to 1.035 on hover unless reduced motion is requested. The title changes to rose. Keep studies and portrait artwork contained.
+
+Use a native dialog for enlarged images with a bordered Close image button. Keep native video controls. Load interactive models from their poster button on demand, with visible progress and an error fallback.
 
 ## Do's and Don'ts
 
-### Do:
-
-- **Do** keep supplied artwork and attribution visible in the project experience.
-- **Do** use condensed headlines and Manrope for reading and controls.
-- **Do** preserve square media frames, coral focus outlines and selected-state underlines.
-- **Do** keep video playback native and load interactive models on demand.
-
-### Don't:
-
-- **Don't** add decorative drop shadows to exhibit surfaces.
-- **Don't** force artwork into the interface palette.
-- **Don't** animate state changes when reduced motion is requested.
-
+- **Do** check long titles and the project link at both portrait and landscape sizes.
+- **Do** keep the selected thumbnail, counter and visible frame in sync.
+- **Do** preserve the original artwork, captions and credits.
+- **Don't** apply the poster skew to reading text or metadata.
+- **Don't** carry the reel shadow into the catalog.
+- **Don't** require dragging or motion to reach a project.

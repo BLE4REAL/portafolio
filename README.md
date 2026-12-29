@@ -16,8 +16,12 @@ The original portfolio assets originate in BLE_Portfolio_Interactive_Final_v2.pp
 
 ## Dependencies
 
-The local model-viewer 4.3.1 bundle is from @google/model-viewer (Apache-2.0). Fonts: Barlow Condensed and Manrope, from Google Fonts, redistributed under their original Open Font License. Fonts and scripts are hosted locally; no analytics, tracking or external font requests.
+The local model-viewer 4.3.1 bundle is from @google/model-viewer (Apache-2.0). Fonts: Archivo Black (via Fontsource), Barlow Condensed and Manrope, from Google Fonts, redistributed under their original Open Font License. Fonts and scripts are hosted locally; no analytics, tracking or external font requests.
 
+
+## Project reel
+
+The home page projects the published selection into a carousel and a numbered filmstrip. Drag either surface, use the arrow keys or choose a thumbnail. Open the central frame to visit the project. The filterable catalog remains available below the reel. The reel respects reduced motion and uses original cover assets. Its templates live in `tools/build.py`, interactions in `docs/app.js` and styles in `docs/styles.css`.
 
 ## Current portfolio
 

@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#191c1e"/><text x="32" y="42" text-anchor="middle" fill="#ff7964" font-family="sans-serif" font-weight="700" font-size="27">BLE</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="9" fill="#16090d"/><path fill="#ff3045" d="M32 1Q35 29 63 32Q35 35 32 63Q29 35 1 32Q29 29 32 1"/></svg>
