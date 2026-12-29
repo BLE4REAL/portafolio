@@ -19,18 +19,10 @@
       track.append(preview);
     }
 
-    const movie = reel.querySelector('video');
-    const playback = reel.querySelector('.playback');
     const caption = reel.querySelector('.caption h2');
-    function updatePlayback() {
-      playback.setAttribute('aria-label', movie.paused ? 'Play animation' : 'Pause animation');
-    }
-    if (movie) {
-      movie.onpause = movie.onplay = updatePlayback;
-      playback.onclick = () => movie.paused ? movie.play().catch(updatePlayback) : movie.pause();
-    }
+    const movies = [...reel.querySelectorAll('video')];
 
-    function selectView(index) {
+    function selectView(index, requested = true) {
       view = (index + thumbs.length) % thumbs.length;
       thumbs.forEach((button,i) => button.setAttribute('aria-pressed', String(i === view)));
       const image = frames[current].querySelector('img');
@@ -40,15 +32,15 @@
       const animated = thumbs[view].hasAttribute('data-movie');
       caption.textContent = frames[current].dataset.title;
       stage.classList.toggle('portrait', animated);
-      playback.hidden = !animated;
-      if (movie) {
-        movie.hidden = !animated;
-        movie.pause();
-        if (animated) {
-          movie.currentTime = 0;
-          updatePlayback();
-          if (!reduced.matches) movie.play().catch(updatePlayback);
+      const active = animated && frames[current].querySelector('video');
+      for (const movie of movies) {
+        movie.hidden = movie !== active;
+        if (movie.hidden) {
+          movie.pause();
+          continue;
         }
+        movie.currentTime = 0;
+        if (requested || !reduced.matches) movie.play().catch(() => { movie.hidden = true; });
       }
     }
 
@@ -82,7 +74,7 @@
 
     reel.querySelector('.next').onclick = e => show(current + 1, !!e.detail);
     reel.querySelector('.previous').onclick = e => show(current - 1, !!e.detail);
-    galleries.forEach(group => group.forEach((thumb,i) => thumb.onclick = e => selectView(i, !!e.detail)));
+    galleries.forEach(group => group.forEach((thumb,i) => thumb.onclick = e => selectView(i)));
     frames.forEach((frame,i) => frame.addEventListener('click', e => {
       if (i === current) return;
       e.preventDefault();
@@ -95,7 +87,7 @@
       e.preventDefault();
       const delta = e.key === 'ArrowLeft' ? -1 : 1;
       if (thumbs.includes(e.target)) {
-        selectView(view + delta, false);
+        selectView(view + delta);
         thumbs[view].focus({preventScroll:true});
       } else show(current + delta, false);
     });

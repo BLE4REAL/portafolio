@@ -88,6 +88,8 @@
   },
   {
     "slug": "treasure-chest",
+    "reel_title": "CHEST",
+    "reel_video": "treasure-chest.mp4",
     "title": "Weathered Treasure Chest",
     "kind": "Stylized prop",
     "group": "Props",
@@ -134,6 +136,8 @@
   },
   {
     "slug": "corner-cafe",
+    "reel_title": "CAFÉ",
+    "reel_video": "corner-cafe.mp4",
     "title": "Corner Café",
     "kind": "Environment",
     "group": "Environments",

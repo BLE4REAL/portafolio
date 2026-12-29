@@ -33,21 +33,21 @@ chevron='<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="current
 def frame(i,p):
     caption=next(im[1] for im in p['images'] if im[0]==p['cover'])
     position = 'center' if i==0 else 'next' if i==1 else 'prev' if i==len(projects)-1 else 'hidden'
-    title=esc(p['title'])
-    movie='<video muted loop playsinline preload="none" poster="assets/image2.webp" src="assets/corner-cafe.mp4" aria-label="Corner Café assembly and orbit" hidden></video>' if p['slug']=='corner-cafe' else ''
+    title=esc(p.get('reel_title',p['title']))
+    movie=f'''<video muted loop playsinline preload="none" poster="{image(p['cover'])}" src="assets/{esc(p['reel_video'])}" aria-label="{esc(p['title'])} assembly and orbit" hidden></video>''' if p.get('reel_video') else ''
     return f'''<div class="frame" data-position="{position}" data-slug="{p['slug']}" data-title="{title}" aria-hidden="{str(i!=0).lower()}">
     <img draggable="false" src="{image(p['cover'])}" alt="{esc(caption)}" fetchpriority="{'high' if i==0 else 'auto'}">
     {movie}</div>'''
 
 def gallery(j,p):
     images=list(p['images'])
-    if p['slug']=='corner-cafe':
-        images.insert(0,(2,'Corner Café animation'))
+    if p.get('reel_video'):
+        images.insert(0,(p['cover'],p['title']+' animation','movie'))
     return ''.join(thumb(i,im,j,len(images)) for i,im in enumerate(images))
 
 def thumb(i,im,project,count):
     angle=(i/(count-1)-.5)*68 if count>1 else 0
-    movie='data-movie' if im[1]=='Corner Café animation' else ''
+    movie='data-movie' if im[-1]=='movie' else ''
     return f'''<button type="button" class="thumb" {movie} style="--angle:{angle:.2f}deg" data-project="{project}" {'hidden' if project else ''} aria-label="Show {esc(im[1])}" aria-pressed="{str(i==0).lower()}">
     <img draggable="false" alt="" src="{image(im[0])}"></button>'''
 
@@ -59,7 +59,7 @@ index=head('3D modeling','Juan Esteban Araujo Ortiz (BLE). 3D art, stylized char
     <button type="button" class="step previous" aria-label="Previous project">{chevron}</button>
     <button type="button" class="step next" aria-label="Next project">{chevron}</button>
 </div>
-<div class="caption"><h2>{esc(projects[0]['title'])}</h2><button class="playback" type="button" aria-label="Pause animation" hidden></button></div>
+<div class="caption"><h2>{esc(projects[0].get('reel_title',projects[0]['title']))}</h2></div>
 <div class="reel-bar" role="progressbar" aria-label="Project position" aria-valuemin="0" aria-valuemax="{len(projects)}" aria-valuenow="1"></div>
 <p class="sr-only" aria-live="polite" aria-atomic="true" id="current-frame"></p>
 <div class="stock"><div class="strip" role="group" aria-label="Choose a view">{''.join(gallery(j,p) for j,p in enumerate(projects))}</div></div>

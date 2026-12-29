@@ -40,7 +40,7 @@ if set(pages)!=expected_routes:errors.append('Generated routes differ from publi
 selection=[p for p in projects if p.get('published',True)]
 home=pages[(root/'index.html').resolve()]
 links=[p['slug'] for p in selection]
-thumbs=[(str(j),j!=0,'Show '+im[1],str(i==0).lower()) for j,p in enumerate(selection) for i,im in enumerate(([(2,'Corner Café animation')] if p['slug']=='corner-cafe' else [])+p['images'])]
+thumbs=[(str(j),j!=0,'Show '+im[1],str(i==0).lower()) for j,p in enumerate(selection) for i,im in enumerate(([(p['cover'],p['title']+' animation')] if p.get('reel_video') else [])+p['images'])]
 if home.frames!=links or home.active!=links[:1] or home.thumbs!=thumbs:
     errors.append('Project reel, active frame or thumbnail order differs from published selection')
 assert not errors,'\n'.join(errors)
