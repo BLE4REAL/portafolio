@@ -22,6 +22,12 @@
     const caption = reel.querySelector('.caption h2');
     const movies = [...reel.querySelectorAll('video')];
 
+    movies.forEach(movie => movie.addEventListener('ended', () => {
+      if (movie.ended && !movie.hidden && frames[current].contains(movie)) {
+        show(current + 1);
+      }
+    }));
+
     function selectView(index, requested = true) {
       view = (index + thumbs.length) % thumbs.length;
       thumbs.forEach((button,i) => button.setAttribute('aria-pressed', String(i === view)));
@@ -40,7 +46,7 @@
           continue;
         }
         movie.currentTime = 0;
-        if (requested || !reduced.matches) movie.play().catch(() => { movie.hidden = true; });
+        if (requested || !reduced.matches) movie.play().catch(() => { if (movie.paused) movie.hidden = true; });
       }
     }
 
@@ -61,7 +67,7 @@
         if (active) frame.removeAttribute('aria-hidden');
 
       });
-      if (preview) preview.replaceChildren(galleries[1 - current].at(-1).querySelector('img').cloneNode());
+      if (preview) preview.replaceChildren(frames[1 - current].querySelector('img').cloneNode());
       frames.forEach((frame,i) => { if (i !== current) frame.setAttribute('aria-hidden','true'); });
       thumbs = galleries[current];
       strip.replaceChildren(...thumbs);

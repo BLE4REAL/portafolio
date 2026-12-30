@@ -34,7 +34,7 @@ def frame(i,p):
     caption=next(im[1] for im in p['images'] if im[0]==p['cover'])
     position = 'center' if i==0 else 'next' if i==1 else 'prev' if i==len(projects)-1 else 'hidden'
     title=esc(p.get('reel_title',p['title']))
-    movie=f'''<video muted loop playsinline preload="none" poster="{image(p['cover'])}" src="assets/{esc(p['reel_video'])}" aria-label="{esc(p['title'])} assembly and orbit" hidden></video>''' if p.get('reel_video') else ''
+    movie=f'''<video muted playsinline preload="metadata" poster="{image(p['cover'])}" src="assets/{esc(p['reel_video'])}" aria-label="{esc(p['title'])} assembly and orbit" hidden></video>''' if p.get('reel_video') else ''
     return f'''<div class="frame" data-position="{position}" data-slug="{p['slug']}" data-title="{title}" aria-hidden="{str(i!=0).lower()}">
     <img draggable="false" src="{image(p['cover'])}" alt="{esc(caption)}" fetchpriority="{'high' if i==0 else 'auto'}">
     {movie}</div>'''

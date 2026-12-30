@@ -80,8 +80,7 @@ body:has(#about:target) nav a:nth-child(3)::after{transform:rotate(-3deg)}
 .frame:not([data-position=center]){width:clamp(32vw,calc(61vw - 50%),52vw);opacity:.58;cursor:pointer}
 .frame[data-position=prev]{right:auto;transform-origin:right;transform:translateX(calc(-100% - var(--gap))) perspective(78vw) rotateY(38deg) scaleY(.91)}
 .frame[data-position=next]{left:auto;transform-origin:left;transform:translateX(calc(100% + var(--gap))) perspective(78vw) rotateY(-38deg) scaleY(.91)}
-.frame[data-position=prev] img{object-position:40% center}
-.frame[data-position=next] img{object-position:60% center}
+.frame:not([data-position=center]) img{object-position:center}
 .frame:is([data-position=hidden],[data-position=left],[data-position=right]){visibility:hidden}
 .instant .frame{transition:none}
 .step{
@@ -130,7 +129,6 @@ body:has(#about:target) nav a:nth-child(3)::after{transform:rotate(-3deg)}
   .brand span{font-size:12px}
   .stage{--height:clamp(200px,56vw,330px);--gap:22px;max-width:78vw}
   .stage.portrait{--height:min(92vw,49svh)}
-  .frame:not([data-position=center]) img{object-position:center}
   .step{width:42px}
   .caption{margin:24px auto 18px}
   .reel-bar{width:78vw}
