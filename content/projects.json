@@ -571,7 +571,7 @@
     "kind": "3D architectural environment",
     "group": "Environments",
     "cover": "baroness-hotel.webp",
-    "intro": "A Blender recreation of the Baroness Hotel from Deadlock, presented through an animated assembly and camera orbit.",
+    "intro": "A Blender recreation of the Baroness Hotel from Deadlock, presented through five architectural views and an animated assembly.",
     "tools": [
       "Blender"
     ],
@@ -579,7 +579,23 @@
     "images": [
       [
         "baroness-hotel.webp",
-        "Baroness Hotel — finished exterior"
+        "Baroness Hotel — principal corner"
+      ],
+      [
+        "baroness-front.webp",
+        "Front elevation"
+      ],
+      [
+        "baroness-sign.webp",
+        "Neon sign and entrance"
+      ],
+      [
+        "baroness-left.webp",
+        "Left corner"
+      ],
+      [
+        "baroness-side.webp",
+        "Right elevation"
       ],
       [
         "baroness-assembly.webp",
