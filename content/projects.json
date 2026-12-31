@@ -566,12 +566,11 @@
   {
     "slug": "baroness-hotel",
     "reel_title": "HOTEL",
-    "reel_video": "baroness-hotel.mp4",
     "title": "Baroness Hotel",
     "kind": "3D architectural environment",
     "group": "Environments",
     "cover": "baroness-hotel.webp",
-    "intro": "A Blender recreation of the Baroness Hotel from Deadlock, presented through five architectural views and an animated assembly.",
+    "intro": "A Blender recreation of the Baroness Hotel from Deadlock, presented through five architectural views.",
     "tools": [
       "Blender"
     ],
@@ -598,17 +597,9 @@
         "Right elevation"
       ]
     ],
-    "videos": [
-      [
-        "baroness-hotel.mp4",
-        "baroness-hotel.webp",
-        "Assembly and orbit",
-        "A 20-second animation showing the architectural elements coming together and the finished exterior."
-      ]
-    ],
     "objective": "Recreate the hotel exterior as a detailed 3D architectural study.",
-    "contribution": "Exterior modeling, materials, lighting, assembly animation and rendering in Blender.",
-    "status": "Exterior study with an animated assembly presentation.",
+    "contribution": "Exterior modeling, materials, lighting and rendering in Blender.",
+    "status": "Completed exterior architectural study.",
     "featured": true
   }
 ]
