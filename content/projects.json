@@ -562,5 +562,41 @@
       "label": "Geometry Nodes tutorial shared by the artist",
       "url": "https://www.youtube.com/watch?v=vTJWByS3Pi4&t=979s"
     }
+  },
+  {
+    "slug": "baroness-hotel",
+    "reel_title": "HOTEL",
+    "reel_video": "baroness-hotel.mp4",
+    "title": "Baroness Hotel",
+    "kind": "3D architectural environment",
+    "group": "Environments",
+    "cover": "baroness-hotel.webp",
+    "intro": "A Blender recreation of the Baroness Hotel from Deadlock, presented through an animated assembly and camera orbit.",
+    "tools": [
+      "Blender"
+    ],
+    "credits": "Architectural study based on the Baroness Hotel environment in Deadlock. Original game environment belongs to its respective creators.",
+    "images": [
+      [
+        "baroness-hotel.webp",
+        "Baroness Hotel — finished exterior"
+      ],
+      [
+        "baroness-assembly.webp",
+        "Baroness Hotel — assembly in progress"
+      ]
+    ],
+    "videos": [
+      [
+        "baroness-hotel.mp4",
+        "baroness-hotel.webp",
+        "Assembly and orbit",
+        "A 20-second animation showing the architectural elements coming together and the finished exterior."
+      ]
+    ],
+    "objective": "Recreate the hotel exterior as a detailed 3D architectural study.",
+    "contribution": "Exterior modeling, materials, lighting, assembly animation and rendering in Blender.",
+    "status": "Exterior study with an animated assembly presentation.",
+    "featured": true
   }
 ]
